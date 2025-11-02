@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Secret Santa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <h1>Secret Santa Gift Selections</h1>
+
+    <h3>Event Participants</h3>
+    <form id="participantsForm">
+        <div class="participant-container" id="participant-container">
+            <div class="participant-inputs">
+                <input name="name1" type="text" placeholder="Participant's Name" required>
+                <input name="email1" type="email" placeholder="Participant's Email" required>
+                <input name="group1" type="number" placeholder="Participant Grouping" required>
+                <button type="button" class="delete-participant" onclick="this.parentElement.remove()">Delete</button>
+            </div>
+        </div>
+        <button type="button" id="addParticipant">Add Participant</button>
+        <button type="submit" id="submit">Create Pairings</button>
+        <input type="file" id="importCSV" accept=".csv" style="display: none;">
+        <button type="button" id="importButton" onclick="document.getElementById('importCSV').click()">Import CSV</button>
+        <button type="button" id="exportCSV" style="display: none;">Export CSV</button>
+    </form>
+
+    <div class="results-container" id="results"></div>
+    <button type="button" id="sendEmails" style="display:none;">Send Emails</button>
+
+    <script src="main.js" async defer></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            // https://dashboard.emailjs.com/admin/account
+            emailjs.init({
+              publicKey: "S7JHO1u-YmGgmBLUH",
+            });
+        })();
+    </script>
+
+</body>
+</html>
+
